@@ -4,6 +4,7 @@ import java.util.Properties
 
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.android"); id("org.jetbrains.kotlin.plugin.compose") }
 
+val githubEdition = providers.environmentVariable("EXPRESSIVE_GITHUB_EDITION").orNull == "1"
 val review = providers.environmentVariable("EXPRESSIVE_PUBLIC_REVIEW").orNull == "1"
 val clientId = providers.environmentVariable(if (review) "TRAKT_DEV_CLIENT_ID" else "TRAKT_PRODUCTION_CLIENT_ID").orNull.orEmpty().trim()
 val privacyUrl = providers.environmentVariable("EXPRESSIVE_PUBLIC_PRIVACY_URL").orNull.orEmpty()
@@ -25,13 +26,14 @@ android {
     namespace = "com.expressivelists"
     compileSdk = 36
     defaultConfig {
-        applicationId = "com.expressivelists"
+        applicationId = if (githubEdition) "app.expressivelists" else "com.expressivelists"
         minSdk = 26
         targetSdk = 36
-        versionCode = 27
-        versionName = "1.0.0"
-        manifestPlaceholders["appLabel"] = "Expressive Lists"
+        versionCode = if (githubEdition) 31 else 27
+        versionName = if (githubEdition) "1.0.2" else "1.0.0"
+        manifestPlaceholders["appLabel"] = if (githubEdition) "Expressive Lists (GitHub)" else "Expressive Lists"
         buildConfigField("boolean", "PUBLIC_LOCAL", "true")
+        buildConfigField("boolean", "GITHUB_EDITION", githubEdition.toString())
         buildConfigField("boolean", "SYNC_DISABLED", "true")
         buildConfigField("boolean", "TRAKT_TRIAL", "false")
         buildConfigField("boolean", "TRAKT_STAGING", "false")

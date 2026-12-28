@@ -32,10 +32,12 @@ Release builds require:
 The external signing file contains `storeFile`, `storePassword`, `keyAlias` and `keyPassword`. Keep signing material and local configuration outside Git.
 
 ```sh
-./gradlew :app:bundleRelease
+EXPRESSIVE_GITHUB_EDITION=1 ./gradlew :app:assembleRelease
 ```
 
-A locally upload-key-signed artifact is not a substitute for the Google Play app-signing identity used by official distribution APKs. Android requires compatible signing certificates and version codes for in-place updates.
+The GitHub release APK is written to `app/build/outputs/apk/release/app-release.apk`. Its application ID is `app.expressivelists` and its installed label is **Expressive Lists (GitHub)**. Use the dedicated GitHub release key for published GitHub updates and increase the GitHub version code. An independently signed APK uses a separate update channel.
+
+Without `EXPRESSIVE_GITHUB_EDITION`, the local-only Play configuration keeps `com.expressivelists`. The app uses Android's document picker for JSON backups. The format is shared between the editions and each stores its own library.
 
 ## Provider setup
 

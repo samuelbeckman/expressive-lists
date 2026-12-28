@@ -1,14 +1,15 @@
-# Expressive Lists 1.0.0
+# Expressive Lists (GitHub) 1.0.2
 
-Expressive Lists is a free Android app for organising books, movies, shows, recipes, places and personal lists.
+The first standalone GitHub edition is free and local-only. Create lists and groups, track notes, ratings and dates, and look up movies and TV with Trakt or books with Open Library. Export an Expressive Lists JSON backup or import a supported Expressive Lists or Listy file.
 
-- Create lists and groups with notes, ratings, completion states and dates.
-- Look up films and television with Trakt and books with Open Library.
-- Customise your dashboard and organise lists with search, sorting and filters.
-- Keep a local JSON backup and import previously saved Expressive Lists or Listy files.
+## Install
 
-This edition stores your library on your device. Online lookups and new artwork downloads use the internet. Android 8.0 or later.
+1. Download `Expressive-Lists-GitHub-1.0.2.apk` from this release. The SHA-256 checksum is in `SHA256SUMS.txt`.
+2. Open the APK on Android 8.0 or later and allow installation from that source if Android asks.
+3. Look for **Expressive Lists (GitHub)** in the launcher. Install future GitHub APKs from this repository to update it in place.
 
-**Install:** Use the distribution-signed universal APK and its published SHA-256 checksum. Back up your library before moving between builds signed with different certificates. Android requires matching signing certificates for in-place updates.
+The GitHub package is `app.expressivelists` (build 31). The Google Play edition uses `com.expressivelists`. Both can be installed at the same time and keep separate libraries. To transfer your data, export a backup from the original edition and import it in the destination. A regular Expressive Lists backup replaces the destination’s lists and settings. Keep the original installed until you verify the transfer.
+
+There are no accounts, purchases or cloud sync in this edition. Paid cloud sync will be available only in the Play edition once released. Online lookups and new artwork downloads use the internet. Saved lists remain accessible offline.
 
 Expressive Lists uses Trakt but is not endorsed or certified by Trakt. Book data and cover access are provided through Open Library and the Internet Archive.

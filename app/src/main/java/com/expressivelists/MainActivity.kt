@@ -269,7 +269,7 @@ fun ListsApp() {
                         if (loadFailed) Text("Saved data needs recovery. Import a backup in Settings.", color = scheme.error)
                         when {
                             displayedPage == "settings" -> SettingsScreen(data.prefs, onBack = { navigate("home") }, onChange = ::preferences,
-                                onExport = { exporter.launch("Expressive-Lists-backup.json") }, onImport = { importer.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }, onInfo = { info = it }, accountSync = accountSync)
+                                onExport = { exporter.launch(if (BuildConfig.GITHUB_EDITION) "Expressive-Lists-GitHub-backup.json" else "Expressive-Lists-backup.json") }, onImport = { importer.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }, onInfo = { info = it }, accountSync = accountSync)
                             selected != null -> DetailScreen(selected, data.prefs.showProgress, dark, data.prefs.grid && selected.groupId == null, onBack = { navigate(displayedPage) }, onEdit = { menuListId = selected.id; panels.show("menu", "detail-menu") }, onAdd = { editingParentListId = selected.id; editingItemId = null; panels.show("item", "floating-add") }, onEntry = { editingParentListId = selected.id; editingItemId = it.id; panels.show("item", "entry-${it.id}") }, onToggle = { e -> updateList(selected.toggleEntry(e.id)) })
                             else -> {
                                 val headerInset = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 96.dp

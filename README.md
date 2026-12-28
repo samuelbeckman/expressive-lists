@@ -8,7 +8,7 @@
 
 A colourful Android app for keeping track of the books, movies, TV shows and everyday things you care about. Organise your collections, remember what you've finished, and make each list your own.
 
-[Google Play](https://play.google.com/store/apps/details?id=com.expressivelists) · [APK releases](https://github.com/samuelbeckman/expressive-lists/releases) · [Website](https://www.samuelbeckman.com/expressive-lists) · [Privacy policy](https://www.samuelbeckman.com/expressive-lists-privacy)
+[Google Play](https://play.google.com/store/apps/details?id=com.expressivelists) · [GitHub APK](https://github.com/samuelbeckman/expressive-lists/releases/latest) · [Website](https://www.samuelbeckman.com/expressive-lists) · [Privacy policy](https://www.samuelbeckman.com/expressive-lists-privacy)
 
 **Free to use · Android 8.0+ · No account required**
 
@@ -44,13 +44,15 @@ This GitHub edition keeps your library on your device. It has no accounts, purch
 
 [Open Expressive Lists on Google Play](https://play.google.com/store/apps/details?id=com.expressivelists). Availability depends on your region.
 
-### Install an APK
+### Install the GitHub edition
 
-Direct APK distribution is being prepared. Published APKs and their SHA-256 checksums will appear on the [Releases page](https://github.com/samuelbeckman/expressive-lists/releases).
+**[Download Expressive Lists (GitHub) for Android](https://github.com/samuelbeckman/expressive-lists/releases/latest/download/Expressive-Lists-GitHub-1.0.2.apk)** · [Release notes and SHA-256](https://github.com/samuelbeckman/expressive-lists/releases/tag/v1.0.2)
 
-When an APK is available, download it to your Android device, open it, and allow installation from your browser or file manager if Android asks. Android 8.0 or later is required.
+Open the downloaded APK on Android 8.0 or later and allow installation from your browser or file manager if Android asks. Future GitHub APKs from this repository update the GitHub edition in place.
 
-**Already using a private or development build?** Export a backup first. Builds signed with different certificates cannot update each other in place. Keep and verify your backup before removing an existing installation.
+The Play and GitHub editions can stay installed side by side. Each has its own library and updates through its own channel. To switch editions, export from **Settings → Export Data** in the original and import in the destination using **Settings → Import Data**. Back up the destination first if it already contains lists. A regular Expressive Lists backup replaces the destination library. Keep the original edition installed until you have checked the imported lists and artwork.
+
+Paid cloud sync will be available only in the Play edition once released. All local features in the GitHub edition are free.
 
 ## Your lists stay yours
 

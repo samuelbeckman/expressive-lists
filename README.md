@@ -18,4 +18,8 @@ Release builds require an approved `TRAKT_PRODUCTION_CLIENT_ID`, an HTTPS `EXPRE
 
 Expressive Lists uses Trakt but is not endorsed or certified by Trakt. Book data and covers are accessed through Open Library and the Internet Archive. Artwork remains the property of its respective rights holders. See [third-party notices](NOTICE.md).
 
-Source licensing is pending the publisher's decision.
+For provider setup, see the [Trakt app registration guide](https://developer.trakt.tv/docs/create-an-app), [Trakt API Use Policy](https://developer.trakt.tv/docs/api-use-policy), and [Open Library API guidance](https://openlibrary.org/developers/api). Keep your local configuration and signing material outside Git. The published [privacy policy](https://www.samuelbeckman.com/expressive-lists-privacy) describes the public build's network requests.
+
+## Licensing
+
+The project source is published for inspection. No open-source licence has been granted for the project source. See the third-party notices for separately licensed components.

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banner.png" alt="Expressive Lists: movies, books and everything else" width="900">
+  <img src="docs/images/banner-rounded.png" alt="Expressive Lists: movies, books and everything else" width="900">
 </p>
 
 # Expressive Lists
@@ -16,7 +16,7 @@ A colourful Android app for keeping track of the books, movies, TV shows and eve
 
 <table>
   <tr>
-    <td align="center"><img src="docs/images/groups.png" width="250" alt="Colourful groups organise collections by year"><br><b>A home for every collection</b></td>
+    <td align="center"><img src="docs/images/groups-gallery.png" width="250" alt="Colourful groups organise collections by year"><br><b>A home for every collection</b></td>
     <td align="center"><img src="docs/images/lists.png" width="250" alt="An expanded group with movie and book lists and progress rings"><br><b>Your lists, together</b></td>
     <td align="center"><img src="docs/images/movies.png" width="250" alt="Completed movies with posters, personal ratings and watch dates"><br><b>Remember every movie</b></td>
   </tr>

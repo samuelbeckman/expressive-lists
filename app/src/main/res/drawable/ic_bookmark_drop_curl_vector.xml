@@ -1,0 +1,106 @@
+<vector xmlns:aapt="http://schemas.android.com/aapt" xmlns:android="http://schemas.android.com/apk/res/android" android:width="432dp" android:height="432dp" android:viewportWidth="108" android:viewportHeight="108">
+  <group android:name="bookmark" android:translateX="19.656008820286658" android:translateY="20.620727673649398" android:scaleX="0.05512679162072767" android:scaleY="0.05512679162072767">
+    <path android:name="drop_grey" android:pathData="M398,152 H843 C930,152 1001,225 1001,312 V972 C1001,1020 970,1059 924,1059 C906,1059 888,1050 874,1039 L659,870 Q623,845 587,870 L367,1042 C329,1069 290,1065 264,1028 C250,1010 245,995 245,972 V312 C245,224 313,152 398,152 Z" android:fillColor="#EFF0F2" android:fillAlpha="0" />
+    <group android:name="drop_outer">
+      <clip-path android:pathData="M398,152 H843 C930,152 1001,225 1001,312 V972 C1001,1020 970,1059 924,1059 C906,1059 888,1050 874,1039 L659,870 Q623,845 587,870 L367,1042 C329,1069 290,1065 264,1028 C250,1010 245,995 245,972 V312 C245,224 313,152 398,152 Z" />
+      <group android:name="drop_paper_moving" android:translateY="920">
+        <clip-path android:pathData="M398,152 H843 C930,152 1001,225 1001,312 V972 C1001,1020 970,1059 924,1059 C906,1059 888,1050 874,1039 L659,870 Q623,845 587,870 L367,1042 C329,1069 290,1065 264,1028 C250,1010 245,995 245,972 V312 C245,224 313,152 398,152 Z" />
+        <group android:name="drop_world_compensation" android:translateY="-920">
+          <group android:name="drop_purple_texture" android:translateY="920">
+            <group android:name="purple_corner">
+              <path android:name="purple_corner_path" android:pathData="M398,152 H843 C930,152 1001,225 1001,312 V972 C1001,1020 970,1059 924,1059 C906,1059 888,1050 874,1039 L659,870 Q623,845 587,870 L367,1042 C329,1069 290,1065 264,1028 C250,1010 245,995 245,972 V312 C245,224 313,152 398,152 Z" android:fillAlpha="1">
+                <aapt:attr name="android:fillColor">
+                  <gradient android:type="linear" android:startX="620" android:startY="152" android:endX="980" android:endY="560">
+                    <item android:offset="0" android:color="#C5A1F0" />
+                    <item android:offset="1" android:color="#9874D8" />
+                  </gradient>
+                </aapt:attr>
+              </path>
+            </group>
+          </group>
+          <group android:name="drop_red_coverage">
+            <clip-path android:name="drop_front_mask" android:pathData="M0,152 L398,152 C468,170 532,213 587,268 C703,405 805,493 1001,563 L1400,563 V2000 H0 Z" />
+            <group android:name="drop_red_texture" android:translateY="920">
+              <group android:name="body">
+                <path android:name="body_path" android:pathData="M398,152 H843 C930,152 1001,225 1001,312 V972 C1001,1020 970,1059 924,1059 C906,1059 888,1050 874,1039 L659,870 Q623,845 587,870 L367,1042 C329,1069 290,1065 264,1028 C250,1010 245,995 245,972 V312 C245,224 313,152 398,152 Z" android:fillAlpha="1">
+                  <aapt:attr name="android:fillColor">
+                    <gradient android:type="linear" android:startX="400" android:startY="170" android:endX="940" android:endY="1040">
+                      <item android:offset="0" android:color="#FF8A80" />
+                      <item android:offset="1" android:color="#E95850" />
+                    </gradient>
+                  </aapt:attr>
+                </path>
+              </group>
+            </group>
+          </group>
+          <group android:name="drop_pink_moving" android:translateY="-480">
+            <group android:name="pink_underside">
+              <path android:name="pink_underside_path" android:pathData="M398,152 C525,170 595,278 634,389 C671,516 731,579 829,604 C904,624 975,602 1001,563 C805,493 703,405 587,268 C532,213 468,170 398,152 Z" android:fillAlpha="1">
+                <aapt:attr name="android:fillColor">
+                  <gradient android:type="linear" android:startX="590" android:startY="275" android:endX="900" android:endY="625">
+                    <item android:offset="0" android:color="#ECA0CE" />
+                    <item android:offset="1" android:color="#FBC3DF" />
+                  </gradient>
+                </aapt:attr>
+              </path>
+            </group>
+          </group>
+        </group>
+      </group>
+      <group android:name="drop_amber_moving" android:translateY="920">
+        <group android:name="spine">
+          <path android:name="spine_path" android:pathData="M398,152 C313,152 245,224 245,312 V972 C245,995 250,1010 264,1028 C290,1065 329,1069 367,1042 L398,1017 Z" android:fillAlpha="1">
+            <aapt:attr name="android:fillColor">
+              <gradient android:type="linear" android:startX="245" android:startY="152" android:endX="398" android:endY="1059">
+                <item android:offset="0" android:color="#FFE18A" />
+                <item android:offset="1" android:color="#F6AD55" />
+              </gradient>
+            </aapt:attr>
+          </path>
+        </group>
+      </group>
+    </group>
+    <group android:name="drop_final">
+      <group android:name="final_body">
+        <path android:name="final_body_path" android:pathData="M398,152 H843 C930,152 1001,225 1001,312 V972 C1001,1020 970,1059 924,1059 C906,1059 888,1050 874,1039 L659,870 Q623,845 587,870 L398,1017 Z">
+          <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="400" android:startY="170" android:endX="940" android:endY="1040">
+              <item android:offset="0" android:color="#FF8A80" />
+              <item android:offset="1" android:color="#E95850" />
+            </gradient>
+          </aapt:attr>
+        </path>
+      </group>
+      <group android:name="final_spine">
+        <path android:name="final_spine_path" android:pathData="M398,152 C313,152 245,224 245,312 V972 C245,995 250,1010 264,1028 C290,1065 329,1069 367,1042 L398,1017 Z">
+          <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="245" android:startY="152" android:endX="398" android:endY="1059">
+              <item android:offset="0" android:color="#FFE18A" />
+              <item android:offset="1" android:color="#F6AD55" />
+            </gradient>
+          </aapt:attr>
+        </path>
+      </group>
+      <group android:name="final_purple_corner">
+        <path android:name="final_purple_corner_path" android:pathData="M398,152 H843 C930,152 1001,225 1001,312 V563 C805,493 703,405 587,268 C532,213 468,170 398,152 Z">
+          <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="620" android:startY="152" android:endX="980" android:endY="560">
+              <item android:offset="0" android:color="#C5A1F0" />
+              <item android:offset="1" android:color="#9874D8" />
+            </gradient>
+          </aapt:attr>
+        </path>
+      </group>
+      <group android:name="final_pink_underside">
+        <path android:name="final_pink_underside_path" android:pathData="M398,152 C525,170 595,278 634,389 C671,516 731,579 829,604 C904,624 975,602 1001,563 C805,493 703,405 587,268 C532,213 468,170 398,152 Z">
+          <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="590" android:startY="275" android:endX="900" android:endY="625">
+              <item android:offset="0" android:color="#ECA0CE" />
+              <item android:offset="1" android:color="#FBC3DF" />
+            </gradient>
+          </aapt:attr>
+        </path>
+      </group>
+    </group>
+  </group>
+</vector>

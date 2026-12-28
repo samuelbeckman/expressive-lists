@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from tools/generate_icons.py. Transparent foreground; no baked background/glow. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:name="bookmark" android:translateX="28.99757442116869" android:translateY="29.69988974641676" android:scaleX="0.040132304299889746" android:scaleY="0.040132304299889746">
+        <group android:name="spine"><path android:name="spine_path" android:fillColor="#FF000000" android:pathData="M382,153 C305,161 245,230 245,312 V972 C245,995 250,1010 264,1028 C290,1065 329,1069 367,1042 L382,1030 Z"/></group><group android:name="purple_corner"><path android:name="purple_corner_path" android:fillColor="#FF000000" android:pathData="M414,152 H843 C930,152 1001,225 1001,312 V563 C805,493 703,405 587,268 C532,213 468,170 414,152 Z"/></group><group android:name="body"><path android:name="body_path" android:fillColor="#FF000000" android:pathData="M414,160 C535,190 595,278 634,389 C671,516 731,579 829,604 C904,624 975,602 1001,563 V972 C1001,1020 970,1059 924,1059 C906,1059 888,1050 874,1039 L659,870 Q623,845 587,870 L414,1005 Z"/></group>
+    </group>
+</vector>

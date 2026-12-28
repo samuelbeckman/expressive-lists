@@ -1,0 +1,14 @@
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" android:drawable="@drawable/ic_bookmark_assembly_vector">
+    <target android:name="amber_moving" android:animation="@animator/bookmark_reveal_amber"/>
+    <target android:name="coral_moving" android:animation="@animator/bookmark_reveal_coral"/>
+    <target android:name="purple_moving" android:animation="@animator/bookmark_reveal_purple"/>
+    <target android:name="silhouette_path" android:animation="@animator/bookmark_reveal_grey"/>
+    <target android:name="body_path" android:animation="@animator/bookmark_reveal_body_path"/>
+    <target android:name="final_body_path" android:animation="@animator/bookmark_reveal_final_body_path"/>
+    <target android:name="spine_path" android:animation="@animator/bookmark_reveal_spine_path"/>
+    <target android:name="final_spine_path" android:animation="@animator/bookmark_reveal_final_spine_path"/>
+    <target android:name="purple_corner_path" android:animation="@animator/bookmark_reveal_purple_corner_path"/>
+    <target android:name="final_purple_corner_path" android:animation="@animator/bookmark_reveal_final_purple_corner_path"/>
+    <target android:name="pink_underside_path" android:animation="@animator/bookmark_reveal_pink_underside_path"/>
+    <target android:name="final_pink_underside_path" android:animation="@animator/bookmark_reveal_final_pink_underside_path"/>
+</animated-vector>

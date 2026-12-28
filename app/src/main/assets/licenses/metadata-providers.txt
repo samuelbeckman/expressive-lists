@@ -1,0 +1,12 @@
+TMDB
+Movie/TV data and images are provided by TMDB: https://www.themoviedb.org
+This product uses the TMDB API but is not endorsed or certified by TMDB.
+Approved logo source (unmodified paths, gradient and aspect ratio):
+https://www.themoviedb.org/assets/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg
+Branding/usage: https://developer.themoviedb.org/docs/faq
+
+Open Library (Internet Archive)
+Book metadata and covers: https://openlibrary.org
+https://openlibrary.org/developers/api
+https://openlibrary.org/dev/docs/api/search
+Cover artwork remains the property of its respective rights holders.

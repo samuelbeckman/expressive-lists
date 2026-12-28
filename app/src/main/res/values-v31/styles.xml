@@ -1,0 +1,12 @@
+<resources>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">#FAFBFC</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:colorAccent">#387A72</item>
+        <item name="android:windowSplashScreenBackground">#FAFBFC</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_bookmark_drop_curl</item>
+        <item name="android:windowSplashScreenAnimationDuration">820</item>
+    </style>
+</resources>

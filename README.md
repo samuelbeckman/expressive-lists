@@ -27,8 +27,6 @@ A colourful Android app for keeping track of the books, movies, TV shows and eve
   </tr>
 </table>
 
-*Edited app previews. Appearance and catalogue details may vary by version.*
-
 ## Make it yours
 
 - **Lists for anything:** books, movies, TV shows, recipes, places and your own collections.

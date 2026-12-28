@@ -8,7 +8,7 @@
 
 A colourful Android app for keeping track of the books, movies, TV shows and everyday things you care about. Organise your collections, remember what you've finished, and make each list your own.
 
-[Google Play](https://play.google.com/store/apps/details?id=com.expressivelists) · [APK releases](https://github.com/samuelbeckman/expressive-lists-public/releases) · [Website](https://www.samuelbeckman.com/expressive-lists) · [Privacy policy](https://www.samuelbeckman.com/expressive-lists-privacy)
+[Google Play](https://play.google.com/store/apps/details?id=com.expressivelists) · [APK releases](https://github.com/samuelbeckman/expressive-lists/releases) · [Website](https://www.samuelbeckman.com/expressive-lists) · [Privacy policy](https://www.samuelbeckman.com/expressive-lists-privacy)
 
 **Free to use · Android 8.0+ · No account required**
 
@@ -48,7 +48,7 @@ This GitHub edition keeps your library on your device. It has no accounts, purch
 
 ### Install an APK
 
-Direct APK distribution is being prepared. Published APKs and their SHA-256 checksums will appear on the [Releases page](https://github.com/samuelbeckman/expressive-lists-public/releases).
+Direct APK distribution is being prepared. Published APKs and their SHA-256 checksums will appear on the [Releases page](https://github.com/samuelbeckman/expressive-lists/releases).
 
 When an APK is available, download it to your Android device, open it, and allow installation from your browser or file manager if Android asks. Android 8.0 or later is required.
 
@@ -64,7 +64,7 @@ Read the [privacy policy](https://www.samuelbeckman.com/expressive-lists-privacy
 
 ## Questions or feedback?
 
-Found a bug or have an idea? [Open an issue](https://github.com/samuelbeckman/expressive-lists-public/issues).
+Found a bug or have an idea? [Open an issue](https://github.com/samuelbeckman/expressive-lists/issues).
 
 For support or privacy questions, email [support@samuelbeckman.com](mailto:support@samuelbeckman.com). Please keep personal library exports, account details and other private information out of public issues.
 

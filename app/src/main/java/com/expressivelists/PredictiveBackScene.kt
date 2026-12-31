@@ -12,6 +12,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 @Composable
 internal fun PredictiveBackScene(
     enabled: Boolean,
+    holdPreviewOnCommit: Boolean = false,
     onBack: (Boolean) -> Unit,
     onGestureActiveChanged: (Boolean) -> Unit,
     previous: @Composable () -> Unit,
@@ -21,6 +22,7 @@ internal fun PredictiveBackScene(
     PredictiveBackCardHandler(
         card = card,
         enabled = enabled,
+        holdPreviewOnCommit = holdPreviewOnCommit,
         onGestureStarted = { onGestureActiveChanged(true) },
         onGestureFinished = { committed ->
             // Keep shared elements suppressed until the snapped destination is placed.

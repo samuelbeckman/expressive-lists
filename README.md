@@ -46,13 +46,13 @@ This GitHub edition keeps your library on your device. It has no accounts, purch
 
 ### Install the GitHub edition
 
-**[Download Expressive Lists (GitHub) for Android](https://github.com/samuelbeckman/expressive-lists/releases/latest/download/Expressive-Lists-GitHub-1.0.2.apk)** · [Release notes and SHA-256](https://github.com/samuelbeckman/expressive-lists/releases/tag/v1.0.2)
+**[Download Expressive Lists for Android](https://github.com/samuelbeckman/expressive-lists/releases/download/v1.1.0/Expressive-Lists-1.1.0-Local.apk)** · [Release notes and SHA-256](https://github.com/samuelbeckman/expressive-lists/releases/tag/v1.1.0)
 
 Open the downloaded APK on Android 8.0 or later and allow installation from your browser or file manager if Android asks. Future GitHub APKs from this repository update the GitHub edition in place.
 
-The Play and GitHub editions can stay installed side by side. Each has its own library and updates through its own channel. To switch editions, export from **Settings → Export Data** in the original and import in the destination using **Settings → Import Data**. Back up the destination first if it already contains lists. A regular Expressive Lists backup replaces the destination library. Keep the original edition installed until you have checked the imported lists and artwork.
+The Play and GitHub editions can stay installed side by side. They use different Android packages and signing certificates, so one cannot update the other. Each keeps its own library and follows its own update channel. To switch editions, export from **Settings → Export Data** in the original and import in the destination using **Settings → Import Data**. Back up the destination first if it already contains lists. A regular Expressive Lists backup replaces the destination library. Keep the original edition installed until you have checked the imported lists and artwork.
 
-Paid cloud sync will be available only in the Play edition once released. All local features in the GitHub edition are free.
+Automatic Cloud sync is exclusive to the Google Play edition, subject to rollout and availability. All local features in the GitHub edition are free.
 
 ## Your lists stay yours
 

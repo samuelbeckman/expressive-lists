@@ -29,10 +29,14 @@ android {
         applicationId = if (githubEdition) "app.expressivelists" else "com.expressivelists"
         minSdk = 26
         targetSdk = 36
-        versionCode = if (githubEdition) 31 else 27
-        versionName = if (githubEdition) "1.0.2" else "1.0.0"
-        manifestPlaceholders["appLabel"] = if (githubEdition) "Expressive Lists (GitHub)" else "Expressive Lists"
+        versionCode = if (githubEdition) 32 else 27
+        versionName = if (githubEdition) "1.1.0" else "1.0.0"
+        manifestPlaceholders["appLabel"] = "Expressive Lists"
         buildConfigField("boolean", "PUBLIC_LOCAL", "true")
+        buildConfigField("boolean", "PUBLIC_DISTRIBUTION", "true")
+        buildConfigField("boolean", "PLAY_STORE", "false")
+        buildConfigField("boolean", "SHARED_CLOUD_CLIENT", "false")
+        buildConfigField("boolean", "REMOTE_SYNC_STAGING", "false")
         buildConfigField("boolean", "GITHUB_EDITION", githubEdition.toString())
         buildConfigField("boolean", "SYNC_DISABLED", "true")
         buildConfigField("boolean", "TRAKT_TRIAL", "false")

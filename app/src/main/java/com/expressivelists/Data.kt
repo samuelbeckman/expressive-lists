@@ -154,7 +154,7 @@ const val WALLPAPER_THEME = "Wallpaper"
 val colours = listOf("Sage", "Lavender", "Ocean", "Peach", "Coral", "Rose", "Amber", "Forest", "Sky", "Indigo", "Plum", "Slate")
 val themeColours = listOf(WALLPAPER_THEME) + colours
 class LocalStore(context: Context) {
-    private val store = context.getSharedPreferences(if (BuildConfig.TRAKT_STAGING) "expressive_lists_staging" else "expressive_lists", Context.MODE_PRIVATE)
+    private val store = context.getSharedPreferences("expressive_lists", Context.MODE_PRIVATE)
     fun load(): AppData? = store.getString("data", null)?.let(Codec::decode)
     fun save(data: AppData) { check(store.edit().putString("data", Codec.encode(data)).commit()) { "Could not save your changes. Please check available storage." } }
 }

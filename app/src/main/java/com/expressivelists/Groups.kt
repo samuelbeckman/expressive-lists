@@ -5,6 +5,8 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
@@ -85,7 +87,7 @@ internal fun expandedGroupHighlightColours(base: Color, expandProgress: Float): 
 }
 val ListGroup.cardColours get() = appearance.colour?.let { palette(it) } ?: Kind.CUSTOM.cardColours
 
-@Composable fun GroupCard(group: ListGroup, children: List<Collection>, onOpen: () -> Unit, onEdit: () -> Unit, stackPreview: Boolean = true, chevronRotation: Float = 0f, expandProgress: Float = 0f) {
+@Composable fun GroupCard(group: ListGroup, children: List<Collection>, onOpen: () -> Unit, onEdit: () -> Unit, stackPreview: Boolean = true, chevronRotation: Float = 0f, expandProgress: Float = 0f, adaptive: Boolean = false) {
     val headerList = remember(group.id, group.title, group.appearance) {
         Collection(id = "group-" + group.id, title = group.title, kind = Kind.CUSTOM, appearance = group.appearance.copy(icon = group.appearance.icon ?: "LISTS"))
     }
@@ -93,7 +95,7 @@ val ListGroup.cardColours get() = appearance.colour?.let { palette(it) } ?: Kind
     Box(Modifier.padding(bottom = if (stackPreview) 6.dp else 0.dp)) {
         if (stackPreview) Box(Modifier.matchParentSize().padding(horizontal = 10.dp).offset(y = 6.dp).background(group.cardColours.first().copy(alpha = .24f), RoundedCornerShape(26.dp)))
         ListCard(headerList, false, false, false, onOpen, onEdit,
-            subtitle = subtitle, group = true, pinned = group.pinned, chevronRotation = chevronRotation, expandProgress = expandProgress)
+            subtitle = subtitle, group = true, pinned = group.pinned, chevronRotation = chevronRotation, expandProgress = expandProgress, adaptive = adaptive)
     }
 }
 @Composable fun GroupEditor(existing: ListGroup?, onDismiss: () -> Unit, onSave: (ListGroup) -> Unit) {
@@ -123,42 +125,48 @@ fun GroupStack(
     expanded: Boolean, showProgress: Boolean, dark: Boolean,
     onToggle: () -> Unit, onEdit: () -> Unit,
     onList: (Collection) -> Unit, onListEdit: (Collection) -> Unit, existingListIds: Set<String>,
+    browser: Boolean = false, activeListId: String? = null, reboundColumn: Boolean = false,
 ) {
-    val progress by animateFloatAsState(
+    // The unfolded overview only changes the surrounding column. Its group
+    // card dimensions, spring and placement are identical to the folded overview.
+    val adaptive = browser
+    val springPosition = animateFloatAsState(
         if (expanded) 1f else 0f,
         spring(dampingRatio = .72f, stiffness = 290f, visibilityThreshold = .001f),
         label = "group-stack-${group.id}",
     )
-    // When collapsed and at rest, only the 6dp tucked edge peeks beneath the header; skip
-    // composing all hidden interactive child ListCards until the group is actually opening.
-    if (!expanded && progress < .001f) {
-        val peekShape = remember { RoundedCornerShape(26.dp) }
-        Box(Modifier.fillMaxWidth().padding(bottom = if (children.isEmpty()) 0.dp else 6.dp).semantics { stateDescription = "Collapsed" }) {
-            if (children.isNotEmpty()) {
-                val peekList = children.last()
-                val colours = peekList.cardColours
-                val brush = remember(colours) { androidx.compose.ui.graphics.Brush.verticalGradient(listOf(colours.first(), colours.last())) }
-                Box(Modifier.matchParentSize().padding(horizontal = 12.dp).offset(y = if (children.size == 1) 3.dp else 6.dp)
-                    .graphicsLayer { alpha = .32f }.background(brush, peekShape))
-            }
-            GroupCard(group, allChildren, onToggle, onEdit, stackPreview = false, chevronRotation = 0f)
-        }
-        return
+    val hasStack by remember(springPosition) { derivedStateOf { kotlin.math.abs(springPosition.value) >= .001f } }
+    val settled by remember(springPosition) { derivedStateOf { kotlin.math.abs(springPosition.value - 1f) < .001f } }
+    val showStack = expanded || hasStack
+    val moving = if (showStack) rememberMovingCards(children, { it.id }, { it.id !in existingListIds }) else emptyList()
+    val peekColours = children.lastOrNull()?.cardColours
+    val peekBrush = remember(peekColours) {
+        peekColours?.let { androidx.compose.ui.graphics.Brush.verticalGradient(listOf(it.first(), it.last())) }
     }
-    val moving = rememberMovingCards(children, { it.id }, { it.id !in existingListIds })
-    val slots = moving.mapIndexed { index, item -> key(item.value.id) {
+    val peekShape = remember { RoundedCornerShape(26.dp) }
+    val slots = if (adaptive) emptyList() else moving.mapIndexed { index, item -> key(item.value.id) {
         animateFloatAsState(index.toFloat(), spring(dampingRatio = .86f, stiffness = 380f), label = "childSlot").value
     } }
-    val stackHeight by animateFloatAsState(if (moving.isEmpty()) 88f else moving.size * 124f, spring(dampingRatio = .86f, stiffness = 380f), label = "stackHeight")
+    val stackHeight = if (adaptive || !showStack) null else animateFloatAsState(
+        if (moving.isEmpty()) 88f else moving.size * 124f,
+        spring(dampingRatio = .86f, stiffness = 380f), label = "stackHeight",
+    )
     // Until the spring settles, only the stable group header is interactive.
-    val interactive = expanded && kotlin.math.abs(progress - 1f) < .001f
+    val interactive = expanded && settled
+    val tint = MaterialTheme.colorScheme.primaryContainer
     Layout(
-        modifier = Modifier.fillMaxWidth().clipToBounds().semantics { stateDescription = if (expanded) "Expanded" else "Collapsed" },
+        modifier = Modifier.fillMaxWidth().clipToBounds().then(
+            if (adaptive) Modifier.drawBehind {
+                drawRoundRect(tint.copy(alpha = .42f * springPosition.value.coerceIn(0f, 1f)),
+                    cornerRadius = CornerRadius(26.dp.toPx()))
+            } else Modifier,
+        ).semantics { stateDescription = if (expanded) "Expanded" else "Collapsed" },
         content = {
-            if (moving.isEmpty()) {
+            if (peekBrush != null) Box(Modifier.graphicsLayer { alpha = .32f }.background(peekBrush, peekShape))
+            if (showStack && moving.isEmpty()) {
                 Box(Modifier.fillMaxWidth().height(76.dp).padding(horizontal = 12.dp)
                     .then(if (!interactive) Modifier.clearAndSetSemantics { } else Modifier)
-                    .graphicsLayer { alpha = progress.coerceIn(0f, 1f) },
+                    .graphicsLayer { alpha = springPosition.value.coerceIn(0f, 1f) },
                     contentAlignment = Alignment.CenterStart) {
                     Text(if (allChildren.isEmpty()) "Your group is ready. Add a list from its menu." else "No lists match your filters.",
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -166,33 +174,60 @@ fun GroupStack(
              } else moving.forEach { item ->
                 val list = item.value
                 key(list.id) {
-                    CardMotion(item.fresh, item.removedAt != null, Modifier.fillMaxWidth()
-                        .then(if (!interactive) Modifier.clearAndSetSemantics { }.graphicsLayer { alpha = .32f + .68f * progress.coerceIn(0f, 1f) } else Modifier)) {
+                    val transition = if (interactive) Modifier else Modifier.clearAndSetSemantics { }.graphicsLayer {
+                        val progress = springPosition.value.coerceIn(0f, 1f)
+                        alpha = (.32f + .68f * progress) * (progress / .1f).coerceAtMost(1f)
+                    }
+                    CardMotion(item.fresh, item.removedAt != null, Modifier.fillMaxWidth().then(transition)) {
                         ListCard(list, showProgress, dark, false,
                             if (interactive) ({ onList(list) }) else null,
-                            if (interactive) ({ onListEdit(list) }) else null)
+                            if (interactive) ({ onListEdit(list) }) else null,
+                            adaptive = adaptive, active = list.id == activeListId)
                     }
                 }
             }
-            GroupCard(group, allChildren, onToggle, onEdit, stackPreview = false,
-                chevronRotation = 90f * progress, expandProgress = progress.coerceIn(0f, 1f))
+            AnimatedGroupHeader(group, allChildren, onToggle, onEdit, springPosition, adaptive)
         },
     ) { measurables, constraints ->
         val inset = 12.dp.roundToPx()
         val gap = 12.dp.roundToPx()
         val width = constraints.maxWidth
         val header = measurables.last().measure(constraints.copy(minWidth = width, minHeight = 0))
-        val cards = measurables.dropLast(1).map {
-            it.measure(constraints.copy(minWidth = width - inset * 2, maxWidth = width - inset * 2, minHeight = 0, maxHeight = androidx.compose.ui.unit.Constraints.Infinity))
+        val childWidth = (width - inset * 2).coerceAtLeast(0)
+        val peek = if (peekBrush != null) measurables.first().measure(
+            androidx.compose.ui.unit.Constraints.fixed(childWidth, header.height),
+        ) else null
+        val cards = measurables.subList(if (peek == null) 0 else 1, measurables.lastIndex).map {
+            it.measure(androidx.compose.ui.unit.Constraints.fixedWidth(childWidth))
         }
-        val tucked = if (moving.isEmpty()) 0 else 6.dp.roundToPx()
-        val openHeight = stackHeight.dp.roundToPx()
-        val displacement = (tucked + (openHeight - tucked) * progress).roundToInt().coerceAtLeast(0)
+        val tucked = if (peek == null) 0 else 6.dp.roundToPx()
+        val openHeight = when {
+            !showStack -> tucked
+            adaptive -> cards.sumOf { it.height } + gap * (cards.size + 1)
+            else -> checkNotNull(stackHeight).value.dp.roundToPx()
+        }
+        val progress = springPosition.value
+        val peekProgress = if (progress < 0f) {
+            1f + progress / .028f
+        } else {
+            1f - progress / .16f
+        }
+        val peekFraction = peekProgress.coerceIn(0f, 1f)
+        val easedPeek = peekFraction * peekFraction * (3f - 2f * peekFraction)
+        val displacement = if (reboundColumn && progress < 0f) {
+            // Give the rest of this column the same small return as the tucked card.
+            (tucked * easedPeek).roundToInt()
+        } else {
+            (tucked + (openHeight - tucked) * progress).roundToInt().coerceAtLeast(tucked)
+        }
+        val peekTravel = if (children.size == 1) tucked / 2f else tucked.toFloat()
         layout(width, header.height + displacement) {
+            peek?.placeRelative(inset, (peekTravel * easedPeek).roundToInt())
             var openY = header.height + gap
             cards.forEachIndexed { index, card ->
                 val tuckedY = if (moving.isEmpty()) header.height - card.height else (3.dp.roundToPx() * (index + 1)).coerceAtMost(tucked)
-                val targetY = if (moving.isEmpty()) openY else header.height + gap + (slots[index] * (112.dp.roundToPx() + gap)).roundToInt()
+                val targetY = if (adaptive || moving.isEmpty()) openY
+                    else header.height + gap + (slots[index] * (112.dp.roundToPx() + gap)).roundToInt()
                 val y = (tuckedY + (targetY - tuckedY) * progress).roundToInt()
                 card.placeRelative(inset, y)
                 openY += card.height + gap
@@ -201,4 +236,14 @@ fun GroupStack(
             header.placeRelative(0, 0)
         }
     }
+}
+
+@Composable
+private fun AnimatedGroupHeader(
+    group: ListGroup, children: List<Collection>, onToggle: () -> Unit, onEdit: () -> Unit,
+    position: State<Float>, adaptive: Boolean,
+) {
+    val progress = position.value
+    GroupCard(group, children, onToggle, onEdit, stackPreview = false,
+        chevronRotation = progress * 90f, expandProgress = progress.coerceIn(0f, 1f), adaptive = adaptive)
 }

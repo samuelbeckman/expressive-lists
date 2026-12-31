@@ -57,6 +57,7 @@ internal fun HomeHeader(
     onFiltersOpen: (Boolean) -> Unit,
     onSearch: () -> Unit,
     onSettings: () -> Unit,
+    wide: Boolean = false,
 ) {
     val fontScale = LocalDensity.current.fontScale
     val colors = IconButtonDefaults.iconButtonColors(
@@ -70,7 +71,7 @@ internal fun HomeHeader(
             IconButton(onSettings, Modifier.size(48.dp), colors = colors) { Icon(Icons.Outlined.Settings, "Settings") }
         }
     }
-    BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 22.dp, bottom = 26.dp).homeSearchHeaderFade()) {
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(top = if (wide) 6.dp else 22.dp, bottom = if (wide) 8.dp else 26.dp).homeSearchHeaderFade()) {
         // Keep all touch targets intact; move controls onto a second row when text needs room.
         if (maxWidth >= (180 * fontScale + 152).dp) {
             Row(verticalAlignment = Alignment.CenterVertically) {

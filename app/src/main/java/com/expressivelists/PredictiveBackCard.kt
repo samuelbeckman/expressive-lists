@@ -20,6 +20,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
@@ -169,6 +170,7 @@ internal fun PredictiveBackCardHandler(
     card: PredictiveBackCard,
     enabled: Boolean,
     canAnimateExit: () -> Boolean = { true },
+    holdPreviewOnCommit: Boolean = false,
     onGestureStarted: () -> Unit,
     onGestureFinished: suspend (committed: Boolean) -> Unit,
     onBack: (animated: Boolean) -> Unit,
@@ -212,9 +214,13 @@ internal fun PredictiveBackCardHandler(
         committing = true
         settling = scope.launch {
             try {
-                if (card.active) card.settle(exit = animated)
-                if (!animated) card.reset()
+                if (animated) card.settle(exit = true) else card.reset()
                 onBack(animated)
+                if (animated && holdPreviewOnCommit) {
+                    // Keep the settled preview visible until the destination has been placed.
+                    withFrameNanos { }
+                    withFrameNanos { }
+                }
             } finally {
                 finishGesture(committed = animated)
                 committing = false

@@ -62,9 +62,9 @@ internal class MetadataRepository(
 ) {
     private val trialPrefs = context?.takeIf { BuildConfig.TRAKT_LOOKUP_ENABLED }
         ?.getSharedPreferences(if (BuildConfig.TRAKT_STAGING) "metadata_staging" else "metadata_trial", Context.MODE_PRIVATE)
-    val screenProviderName get() = if (BuildConfig.PUBLIC_LOCAL ||
+    val screenProviderName get() = if (BuildConfig.PUBLIC_DISTRIBUTION ||
         BuildConfig.TRAKT_LOOKUP_ENABLED && trialPrefs?.getBoolean("use_tmdb", false) != true) "trakt" else "tmdb"
-    private val configuredTraktId get() = if (BuildConfig.PUBLIC_LOCAL) BuildConfig.TRAKT_DEV_CLIENT_ID
+    private val configuredTraktId get() = if (BuildConfig.PUBLIC_DISTRIBUTION) BuildConfig.TRAKT_DEV_CLIENT_ID
         else trialPrefs?.getString("trakt_id", BuildConfig.TRAKT_DEV_CLIENT_ID).orEmpty()
     val hasTraktClientId get() = configuredTraktId.isNotBlank()
     val hasBuiltInTrialId get() = BuildConfig.TRAKT_DEV_CLIENT_ID.isNotBlank()
@@ -138,7 +138,7 @@ internal class MetadataRepository(
             if (isTrakt) MetadataCodec.safeTraktArtworkUrl(it) else MetadataCodec.safeArtworkUrl(it)
         } ?: return null
         val imageUrl = url.toHttpUrl()
-        if (BuildConfig.PUBLIC_LOCAL && !isTrakt && imageUrl.host != "covers.openlibrary.org") return null
+        if (BuildConfig.PUBLIC_DISTRIBUTION && !isTrakt && imageUrl.host != "covers.openlibrary.org") return null
         return imageMutex.withLock {
             imageCache[url]?.let { return@withLock it }
             val cachedFile = if (isTrakt) traktPosters?.let { File(it, SyncPayload.hash(url) + ".jpg") } else null
